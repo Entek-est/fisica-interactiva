@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Capacitores — Física Interactiva</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header><h1>Capacitores y capacitancia</h1><nav><a href="../index.html">Inicio</a> | <a href="potencial.html">Potencial</a></nav></header>
+
+  <main>
+    <section>
+      <h2>¿Qué es?</h2>
+      <p>Un capacitor almacena energía en un campo eléctrico entre dos placas separadas por un dieléctrico.</p>
+
+      <div class="formula">C = ε₀ · (A / d) &nbsp;&nbsp; U = ½ C V²</div>
+
+      <h3>Ejercicio</h3>
+      <p>A = 0.02 m², d = 0.001 m, V = 5 V → calcular C y U.</p>
+
+      <label>Área A (m²): <input id="cap_A" type="number" value="0.02" step="0.001" min="0.0001"></label>
+      <label>Separación d (m): <input id="cap_d" type="number" value="0.001" step="0.0001" min="0.0001"></label>
+      <label>Voltaje V (V): <input id="cap_V" type="number" value="5" step="0.1"></label>
+      <button id="calcCap">Calcular</button>
+      <p id="outCap">C = -- F | U = -- J</p>
+
+      <canvas id="canCap" width="520" height="180"></canvas>
+    </section>
+  </main>
+
+  <footer>© 2025 Física Interactiva</footer>
+
+  <script>
+    const eps0 = 8.854e-12;
+    document.getElementById('calcCap').addEventListener('click', ()=>{
+      const A = parseFloat(document.getElementById('cap_A').value)||0;
+      const d = parseFloat(document.getElementById('cap_d').value)||1e-6;
+      const V = parseFloat(document.getElementById('cap_V').value)||0;
+      const C = eps0 * (A / d);
+      const U = 0.5 * C * V * V;
+      document.getElementById('outCap').textContent = `C = ${C.toExponential(4)} F | U = ${U.toExponential(4)} J`;
+      // dibujar
+      const c = document.getElementById('canCap'), ctx = c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.fillStyle='#ddd'; ctx.fillRect(120,50,40,80); ctx.fillRect(340,50,40,80);
+      ctx.fillStyle='#0b76ef'; ctx.fillRect(120,40,Math.min(280, V*14),5);
+      ctx.fillStyle='#111'; ctx.fillText(`C = ${C.toExponential(3)} F`,12,18);
+      ctx.fillText(`U = ${U.toExponential(3)} J`,12,36);
+    });
+  </script>
+</body>
+</html>

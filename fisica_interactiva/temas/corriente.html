@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Corriente eléctrica — Física Interactiva</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header><h1>Corriente eléctrica y densidad de corriente</h1><nav><a href="../index.html">Inicio</a> | <a href="carga.html">Carga</a></nav></header>
+
+  <main>
+    <section>
+      <h2>¿Qué es?</h2>
+      <p>La corriente I es el flujo de carga por unidad de tiempo. La densidad de corriente J = I / A (A es área de la sección).</p>
+
+      <div class="formula">J = I / A</div>
+
+      <h3>Ejercicio</h3>
+      <p>Si I = 3 A y A = 0.005 m², entonces J = 600 A/m².</p>
+
+      <label>I (A): <input id="i_val" type="number" value="3" step="0.1" min="0"></label>
+      <label>A (m²): <input id="a_val" type="number" value="0.005" step="0.0001" min="0.0001"></label>
+      <button id="calcJ">Calcular</button>
+      <p id="outJ">J = -- A/m²</p>
+
+      <canvas id="canCurr" width="520" height="140"></canvas>
+    </section>
+  </main>
+
+  <footer>© 2025 Física Interactiva</footer>
+
+  <script>
+    document.getElementById('calcJ').addEventListener('click', ()=>{
+      const I = parseFloat(document.getElementById('i_val').value)||0;
+      const A = parseFloat(document.getElementById('a_val').value)||1;
+      const J = I / A;
+      document.getElementById('outJ').textContent = `J = ${J.toFixed(3)} A/m²`;
+      // animación sencilla de corriente
+      const c = document.getElementById('canCurr'), ctx = c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      ctx.fillStyle='#0b76ef'; ctx.fillRect(40,40,440,60);
+      ctx.fillStyle='#fff'; ctx.font='14px sans-serif';
+      ctx.fillText(`I=${I} A | A=${A} m² | J=${J.toFixed(3)} A/m²`,45,30);
+      // puntos en movimiento proporcional a I
+      const n = Math.max(1, Math.round(I));
+      for(let i=0;i<n;i++){
+        const x = 60 + ((Date.now()/50 + i*60) % 400);
+        ctx.beginPath(); ctx.fillStyle='#fff'; ctx.arc(x,70,6,0,Math.PI*2); ctx.fill();
+      }
+      requestAnimationFrame(()=>{ /* dibujado continuo no necesario aquí */ });
+    });
+  </script>
+</body>
+</html>
+

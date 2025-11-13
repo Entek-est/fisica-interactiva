@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ley de Coulomb — Física Interactiva</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header><h1>Ley de Coulomb</h1><nav><a href="../index.html">Inicio</a> | <a href="carga.html">Carga</a></nav></header>
+
+  <main>
+    <section>
+      <h2>¿Qué es?</h2>
+      <p>La Ley de Coulomb cuantifica la fuerza entre dos cargas puntuales:</p>
+      <div class="formula">F = k · (q₁·q₂) / r²  &nbsp; (k = 8.988×10⁹ N·m²/C²)</div>
+
+      <h3>Ejercicio</h3>
+      <p>q₁ = +2 μC, q₂ = -3 μC, r = 0.5 m → calcular F (dirección y magnitud)</p>
+
+      <div class="controles">
+        <label>q₁ (μC): <input id="c_q1" type="number" value="2" step="0.1"></label>
+        <label>q₂ (μC): <input id="c_q2" type="number" value="-3" step="0.1"></label>
+        <label>r (m): <input id="c_r" type="number" value="0.5" step="0.01" min="0.01"></label>
+        <button id="calcCoul">Calcular</button>
+        <p id="outCoul">Fuerza: --</p>
+      </div>
+
+      <canvas id="canCoul" width="520" height="220"></canvas>
+    </section>
+  </main>
+
+  <footer>© 2025 Física Interactiva</footer>
+
+  <script>
+    const k = 8.988e9;
+    document.getElementById('calcCoul').addEventListener('click', ()=>{
+      const q1 = (parseFloat(document.getElementById('c_q1').value)||0)*1e-6;
+      const q2 = (parseFloat(document.getElementById('c_q2').value)||0)*1e-6;
+      const r  = parseFloat(document.getElementById('c_r').value)||0.0001;
+      const F = k * (q1 * q2) / (r * r);
+      const mag = Math.abs(F);
+      const dir = (q1*q2 > 0) ? 'Repulsión' : 'Atracción';
+      document.getElementById('outCoul').textContent = `${mag.toExponential(4)} N (${dir})`;
+      // dibujar en canvas
+      const c = document.getElementById('canCoul'), ctx = c.getContext('2d');
+      ctx.clearRect(0,0,c.width,c.height);
+      const x1=140, x2=380, y=110;
+      ctx.beginPath(); ctx.arc(x1,y,24,0,Math.PI*2); ctx.fillStyle = q1>0? '#ff6b6b':'#7fb3ff'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x2,y,24,0,Math.PI*2); ctx.fillStyle = q2>0? '#ff6b6b':'#7fb3ff'; ctx.fill();
+      ctx.fillStyle='#111'; ctx.fillText(`q1=${(q1*1e6).toFixed(2)} μC`, x1-36, y+44); ctx.fillText(`q2=${(q2*1e6).toFixed(2)} μC`, x2-36, y+44);
+      ctx.strokeStyle='#222'; ctx.beginPath();
+      if(q1*q2>0){ ctx.moveTo(x1+24,y); ctx.lineTo(x1+90,y); ctx.moveTo(x2-24,y); ctx.lineTo(x2-90,y); }
+      else { ctx.moveTo(x1+24,y); ctx.lineTo(x2-24,y); }
+      ctx.stroke();
+    });
+  </script>
+</body>
+</html>

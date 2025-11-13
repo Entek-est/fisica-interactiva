@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Electromagnetismo</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Electromagnetismo y las demás ciencias</h1>
+    </header>
+
+    <section>
+        <h2>¿Qué es?</h2>
+        <p>El electromagnetismo es una rama de la física que estudia la relación entre los campos eléctricos y magnéticos. Describe cómo las cargas eléctricas en movimiento generan campos magnéticos y cómo estos afectan a otras cargas.</p>
+
+        <h2>¿Para qué sirve?</h2>
+        <p>Es la base del funcionamiento de motores eléctricos, generadores, transformadores, radios y prácticamente toda la tecnología moderna que usa electricidad o magnetismo.</p>
+
+        <h2>¿Cómo funciona?</h2>
+        <p>Cuando una corriente eléctrica pasa por un conductor, se genera un campo magnético alrededor. Si este campo interactúa con otro, se pueden producir fuerzas y movimientos.</p>
+
+        <h2>Fórmula principal:</h2>
+        <p><strong>F = q (v × B)</strong></p>
+        <p>donde F es la fuerza, q la carga, v la velocidad, y B el campo magnético.</p>
+
+        <h2>Ejemplo:</h2>
+        <p>Si una carga de 2 C se mueve a 3 m/s perpendicularmente a un campo magnético de 4 T:</p>
+        <p><strong>F = 2 × 3 × 4 = 24 N</strong></p>
+
+        <canvas id="simElectro" width="400" height="300" style="border:1px solid #000"></canvas>
+    </section>
+
+    <script>
+        const c = document.getElementById("simElectro");
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "blue";
+        ctx.beginPath();
+        ctx.arc(100,150,10,0,2*Math.PI);
+        ctx.fill();
+        ctx.fillStyle = "red";
+        ctx.fillRect(200, 140, 100, 20);
+        ctx.font = "16px Arial";
+        ctx.fillText("Campo magnético →", 210, 130);
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estructura de la materia — Física Interactiva</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header><h1>Estructura de la materia</h1><nav><a href="../index.html">Inicio</a> | <a href="carga.html">Carga</a></nav></header>
+
+  <main>
+    <section>
+      <h2>¿Qué es?</h2>
+      <p>La estructura de la materia estudia cómo están organizados átomos y moléculas: núcleo (protones y neutrones) y electrones en niveles de energía.</p>
+
+      <h3>¿Para qué sirve?</h3>
+      <p>Explica propiedades de materiales (conductividad, magnetismo, enlaces químicos) y sirve de base para la electrónica y la química.</p>
+
+      <h3>Fórmula ejemplo (modelo de Bohr)</h3>
+      <div class="formula">Eₙ = -13.6 eV / n²</div>
+
+      <h3>Ejercicio</h3>
+      <p>Calcula E₂: E₂ = -13.6 / 4 = -3.4 eV.</p>
+
+      <h3>Simulador — niveles</h3>
+      <label>Nivel n: <input id="nNivel" type="range" min="1" max="5" value="1"></label>
+      <span id="nVal">1</span>
+      <p>Energía: <span id="Eout">-13.6 eV</span></p>
+      <canvas id="canAtomoSimple" width="520" height="220"></canvas>
+    </section>
+  </main>
+
+  <footer>© 2025 Física Interactiva</footer>
+
+  <script>
+    const nRange = document.getElementById('nNivel'), nVal = document.getElementById('nVal'), Eout = document.getElementById('Eout');
+    const canvas = document.getElementById('canAtomoSimple'), ctx = canvas.getContext('2d');
+    function dibujaAtomo(){
+      const n = parseInt(nRange.value);
+      nVal.textContent = n;
+      const E = -13.6 / (n*n);
+      Eout.textContent = E.toFixed(3) + ' eV';
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      const cx=260, cy=110;
+      ctx.fillStyle='#333'; ctx.beginPath(); ctx.arc(cx,cy,10,0,Math.PI*2); ctx.fill();
+      for(let i=1;i<=n;i++){
+        ctx.strokeStyle = '#0b76ef'; ctx.beginPath(); ctx.arc(cx,cy,20+20*i,0,Math.PI*2); ctx.stroke();
+      }
+    }
+    nRange.addEventListener('input', dibujaAtomo);
+    dibujaAtomo();
+  </script>
+</body>
+</html>
